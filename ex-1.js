@@ -3,15 +3,22 @@ const employeeSalaries = [20005, 40000, 32000, 14500, 344000];
 
 function addSalary5000(previousSalary) {
   // Start coding here
+  let newSalary = previousSalary + 5000;
+  return newSalary;
 }
 
 function forEach(array, operation) {
   // Start coding here
+  const newSalaryArray = [];
+  for (let i = 0; i < array.length; i++) {
+    newSalaryArray.push(operation(array[i]));
+  }
+  return newSalaryArray;
 }
 
 // Using `forEach` function here
 
-let newEmployeeSalaries;
+let newEmployeeSalaries = forEach(employeeSalaries, addSalary5000);
 
 console.log(newEmployeeSalaries); // [25005, 45000, 37000, 19500, 349000]
 
@@ -19,8 +26,9 @@ console.log(newEmployeeSalaries); // [25005, 45000, 37000, 19500, 349000]
 ====================================
 
 1. ใน Exercise นี้ ฟังก์ชันใดเป็น Callback Function?
+- addSalary5000 เพราะ ถูก execute ใน function forEach
 
 2. ใน Exercise นี้ ฟังก์ชันใดเป็น Higher Order Function?
-
+- forEach เพราะ มี callback function อยู่ด้านในคือ operation(array[i])
 ====================================
 */
